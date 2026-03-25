@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>DC Energy Meters - Alpha</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        :root { --primary: #00A651; --dark: #0B2E4F; }
+
+        /* ── Product Hero ──────────────────────────────────── */
+        .product-hero {
+            background: var(--dark);
+            padding: 48px 0 0;
+        }
+        .product-hero .hero-img-wrap {
+            background: #1e3545;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+        .product-hero .hero-img-wrap img {
+            max-height: 240px;
+            width: auto;
+            object-fit: contain;
+        }
+        .product-hero .hero-text h6 {
+            color: var(--primary);
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .product-hero .hero-text h1 { color: #fff; font-size: 2.2rem; }
+        .product-hero .hero-text p  { color: #b0bec5; }
+        .btn-quote {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: background .3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-quote:hover { background: #28a55a; color: #fff; }
+        .btn-brochure {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,.35);
+            border-radius: 4px;
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-brochure:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* ── Sidebar icon cards (right col hero) ───────────── */
+        .hero-sidebar-card {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+        }
+        .hero-sidebar-card:hover { background: rgba(50,195,108,.12); border-color: var(--primary); }
+        .hero-sidebar-card .icon-box {
+            width: 42px; height: 42px;
+            background: rgba(50,195,108,.15);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary); font-size: 18px;
+        }
+        .hero-sidebar-card span { color: #fff; font-size: 13px; font-weight: 500; line-height: 1.3; }
+        .hero-sidebar-card small { color: #90a4ae; font-size: 11px; }
+
+        /* ── Product Tab Nav ────────────────────────────────── */
+        .product-tabs-bar {
+            background: #fff;
+            border-bottom: 2px solid #e9ecef;
+            position: sticky;
+            top: 75px;
+            z-index: 99;
+        }
+        .product-tabs-bar .nav-link {
+            color: #495057;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            padding: 14px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            transition: all .3s;
+        }
+        .product-tabs-bar .nav-link:hover,
+        .product-tabs-bar .nav-link.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: transparent;
+        }
+
+        /* ── Section headings ───────────────────────────────── */
+        .section-label {
+            display: inline-block;
+            width: 38px; height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin-bottom: 10px;
+        }
+
+        /* ── Overview prose ─────────────────────────────────── */
+        .overview-text p { color: #495057; line-height: 1.85; }
+
+        /* ── Features list ──────────────────────────────────── */
+        .feature-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 10px;
+            color: #495057;
+            font-size: 14.5px;
+        }
+        .feature-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--primary);
+            position: absolute;
+            left: 0; top: 2px;
+        }
+
+        /* ── Spec table ─────────────────────────────────────── */
+        .spec-table th {
+            background: #f0faf4;
+            color: var(--dark);
+            font-weight: 600;
+            width: 42%;
+        }
+        .spec-table td { color: #495057; }
+        .spec-table tr:hover td, .spec-table tr:hover th { background: #e8f5e9; }
+
+        /* ── FAQ ────────────────────────────────────────────── */
+        .faq-accordion .accordion-button {
+            font-weight: 600;
+            color: var(--dark);
+            background: #fff;
+        }
+        .faq-accordion .accordion-button:not(.collapsed) {
+            color: var(--primary);
+            background: #f0faf4;
+            box-shadow: none;
+        }
+        .faq-accordion .accordion-button::after {
+            filter: hue-rotate(90deg) saturate(2);
+        }
+        .faq-accordion .accordion-item {
+            border: 1px solid #e8f5e9;
+            border-radius: 8px !important;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        /* ── Recommended products ───────────────────────────── */
+        .rec-card {
+            border: 1px solid #e8f5e9;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all .35s;
+            background: #fff;
+        }
+        .rec-card:hover { box-shadow: 0 6px 24px rgba(50,195,108,.18); transform: translateY(-4px); }
+        .rec-card .rec-img { background: #f0faf4; padding: 20px; text-align: center; }
+        .rec-card .rec-img img { height: 100px; object-fit: contain; }
+        .rec-card .btn-explore-sm {
+            display: block;
+            text-align: center;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 10px;
+            text-decoration: none;
+            transition: background .3s;
+        }
+        .rec-card .btn-explore-sm:hover { background: #28a55a; }
+
+        /* ── Download doc card ──────────────────────────────── */
+        .doc-card {
+            border: 1px solid #e8f5e9;
+            border-radius: 8px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all .3s;
+            text-decoration: none;
+        }
+        .doc-card:hover { background: #f0faf4; border-color: var(--primary); }
+        .doc-card .doc-icon {
+            width: 46px; height: 46px;
+            background: rgba(50,195,108,.12);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: var(--primary); flex-shrink: 0;
+        }
+        .doc-card h6 { color: var(--dark); margin: 0; font-weight: 600; }
+        .doc-card small { color: #90a4ae; font-size: 12px; }
+        .doc-card .dl-icon { margin-left: auto; color: var(--primary); font-size: 18px; }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-flex align-items-center border-end px-4 px-lg-5">
+            <h2 class="m-0 text-primary">Alpha</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="product.html" class="nav-item nav-link active">Product</a>
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+            <a href="quote.html" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Get A Quote<i class="fa fa-arrow-right ms-3"></i></a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- ════════════════════════════════════════════════════════
+         PRODUCT HERO
+    ════════════════════════════════════════════════════════ -->
+    <div class="product-hero">
+        <div class="container py-4">
+            <div class="row align-items-center g-4">
+                <!-- Left: Image -->
+                <div class="col-lg-4 col-md-5 wow fadeInLeft" data-wow-delay="0.1s">
+                    <div class="hero-img-wrap">
+                        <img src="https://placehold.net/600x600.png" alt="DC Energy Meter">
+                    </div>
+                </div>
+
+                <!-- Centre: Title + desc + CTAs -->
+                <div class="col-lg-5 col-md-7 hero-text wow fadeInUp" data-wow-delay="0.2s">
+                    <nav aria-label="breadcrumb" class="mb-3">
+                        <ol class="breadcrumb mb-0" style="background:transparent;">
+                            <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                            <li class="breadcrumb-item"><a href="product.html" class="text-white-50">Products</a></li>
+                            <li class="breadcrumb-item text-white active">DC Energy Meters</li>
+                        </ol>
+                    </nav>
+                    <h6>Energy Meters &amp; Monitors</h6>
+                    <h1 class="mb-3">DC Energy Meters</h1>
+                    <p class="mb-4">Smart DC energy meters for the renewable energy ecosystem. Accurately measure and monitor DC voltage, current, power, and energy in solar, battery storage, EV charging, and industrial DC systems.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="quote.html" class="btn-quote"><i class="fa fa-file-alt"></i> Request a Quote</a>
+                        <a href="#" class="btn-brochure"><i class="fa fa-download"></i> View Brochure</a>
+                    </div>
+                </div>
+
+                <!-- Right: Sidebar quick links -->
+                <div class="col-lg-3 d-none d-lg-block wow fadeInRight" data-wow-delay="0.3s">
+                    <div class="d-flex flex-column gap-3">
+                        <a href="#overview" class="hero-sidebar-card">
+                            <div class="icon-box"><i class="fa fa-info-circle"></i></div>
+                            <div><span>Overview</span><br><small>Product description</small></div>
+                        </a>
+                        <a href="#features" class="hero-sidebar-card">
+                            <div class="icon-box"><i class="fa fa-star"></i></div>
+                            <div><span>Key Features</span><br><small>What makes it unique</small></div>
+                        </a>
+                        <a href="#specs" class="hero-sidebar-card">
+                            <div class="icon-box"><i class="fa fa-list-ul"></i></div>
+                            <div><span>Specifications</span><br><small>Technical data</small></div>
+                        </a>
+                        <a href="#faq" class="hero-sidebar-card">
+                            <div class="icon-box"><i class="fa fa-question-circle"></i></div>
+                            <div><span>FAQ</span><br><small>Common questions</small></div>
+                        </a>
+                        <a href="#docs" class="hero-sidebar-card">
+                            <div class="icon-box"><i class="fa fa-file-pdf"></i></div>
+                            <div><span>Documentation</span><br><small>Manuals &amp; datasheets</small></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab bar pinned at bottom of hero -->
+        <!-- <div class="product-tabs-bar mt-4">
+            <div class="container">
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link active" href="#overview">Overview</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#applications">Applications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#specs">Specifications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#docs">Documentation</a></li>
+                </ul>
+            </div>
+        </div> -->
+    </div>
+    <!-- /Product Hero -->
+
+    <!-- ════════════════════════════════════════════════════════
+         OVERVIEW
+    ════════════════════════════════════════════════════════ -->
+    <section id="overview" class="py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-7 overview-text wow fadeInLeft" data-wow-delay="0.1s">
+                    <div class="section-label"></div>
+                    <h2 class="mb-4">Energy Monitoring for DC Systems</h2>
+                    <p>The DC energy meter is specifically designed to accurately monitor complex renewable energy systems in DC contexts. Whether you are managing solar systems, battery storage, or DC-powered industrial applications, this meter series provides a cost-effective, comprehensive monitoring solution.</p>
+                    <p>Featuring a high-resolution display and bi-directional energy measurement capability, it supports voltage measurement up to 1000 V and current measurement using external shunts or Hall-effect sensors, providing bidirectional power measurement with excellent accuracy of ±0.5%.</p>
+                    <p>RS-485 communication with Modbus RTU/ASCII protocol enables seamless integration with SCADA, BMS, EMS, and cloud platforms. Data logging for parameters including Energy, Load hours and temperature is standard.</p>
+                    <div class="row g-3 mt-2">
+                        <div class="col-sm-4 text-center p-3" style="background:#f0faf4; border-radius:10px;">
+                            <h3 class="text-primary mb-0">±0.5%</h3>
+                            <small class="text-muted">Accuracy Class</small>
+                        </div>
+                        <div class="col-sm-4 text-center p-3" style="background:#f0faf4; border-radius:10px;">
+                            <h3 class="text-primary mb-0">1000V</h3>
+                            <small class="text-muted">Max DC Voltage</small>
+                        </div>
+                        <div class="col-sm-4 text-center p-3" style="background:#f0faf4; border-radius:10px;">
+                            <h3 class="text-primary mb-0">RS-485</h3>
+                            <small class="text-muted">Communication</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 wow fadeInRight" data-wow-delay="0.2s">
+                    <img src="https://placehold.net/600x600.png" class="img-fluid rounded-3 shadow-sm" alt="DC Energy Meter Overview">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         KEY FEATURES
+    ════════════════════════════════════════════════════════ -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5 wow fadeInLeft" data-wow-delay="0.1s">
+                    <img src="https://placehold.net/400x600.png" class="img-fluid rounded-3 shadow-sm" alt="Smart Metering">
+                </div>
+                <div class="col-lg-7 wow fadeInRight" data-wow-delay="0.2s">
+                    <div class="section-label"></div>
+                    <h2 class="mb-4">Smart DC Metering for Renewable Energy Sources</h2>
+                    <ul class="feature-list list-unstyled">
+                        <li>Bi-directional energy measurement for import and export (for solar + grid systems)</li>
+                        <li>Measures Voltage, Current, Power (W), Energy (kWh), Power Factor, and Load Hours</li>
+                        <li>Programmable current input: supports shunts (75mV, 100mV) or Hall-effect CT sensors</li>
+                        <li>Data logging for parameters including Energy, Load hours and temperature</li>
+                        <li>Compact DIN-rail mount enclosure, easy installation and setup</li>
+                        <li>High-contrast LCD display with backlight for clear readings in any lighting</li>
+                        <li>RS-485 Modbus RTU/ASCII communication for SCADA and EMS integration</li>
+                        <li>Multiple tariff support — track energy usage and cost in real time</li>
+                        <li>Alarm outputs for over-voltage, under-voltage, and energy limit conditions</li>
+                        <li>Wide operating temperature range: -25°C to +70°C for harsh environments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         APPLICATIONS
+    ════════════════════════════════════════════════════════ -->
+    <section id="applications" class="py-5">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width:620px;">
+                <div class="section-label d-block mx-auto"></div>
+                <h2 class="mb-3">Applications</h2>
+                <p class="text-muted">Our DC Energy Meters are designed to work seamlessly across a wide variety of DC-powered environments.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="d-flex p-4 rounded-3 h-100" style="background:#f0faf4; border: 1px solid #d4edda;">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="btn-lg-square bg-primary rounded-circle"><i class="fa fa-solar-panel text-white"></i></div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Solar PV Systems</h6>
+                            <p class="mb-0 text-muted small">Monitor generation from solar arrays, track self-consumption, and measure feed-in energy to the grid.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="d-flex p-4 rounded-3 h-100" style="background:#f0faf4; border: 1px solid #d4edda;">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="btn-lg-square bg-primary rounded-circle"><i class="fa fa-battery-full text-white"></i></div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Battery Storage</h6>
+                            <p class="mb-0 text-muted small">Accurately track charge/discharge cycles, state of charge, and cumulative throughput of battery banks.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="d-flex p-4 rounded-3 h-100" style="background:#f0faf4; border: 1px solid #d4edda;">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="btn-lg-square bg-primary rounded-circle"><i class="fa fa-charging-station text-white"></i></div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">EV Charging Stations</h6>
+                            <p class="mb-0 text-muted small">Measure energy dispensed per session for billing, load management, and fleet telematics in EV infrastructure.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="d-flex p-4 rounded-3 h-100" style="background:#f0faf4; border: 1px solid #d4edda;">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="btn-lg-square bg-primary rounded-circle"><i class="fa fa-industry text-white"></i></div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Industrial DC Drives</h6>
+                            <p class="mb-0 text-muted small">Monitor DC bus energy in variable-speed drives, electroplating lines, and other industrial DC-powered loads.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="d-flex p-4 rounded-3 h-100" style="background:#f0faf4; border: 1px solid #d4edda;">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="btn-lg-square bg-primary rounded-circle"><i class="fa fa-wind text-white"></i></div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Wind Energy Systems</h6>
+                            <p class="mb-0 text-muted small">Interface with rectifier outputs of small wind turbines to log DC generation and optimize battery charging.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="d-flex p-4 rounded-3 h-100" style="background:#f0faf4; border: 1px solid #d4edda;">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="btn-lg-square bg-primary rounded-circle"><i class="fa fa-server text-white"></i></div>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold">Data Centres / Telecom</h6>
+                            <p class="mb-0 text-muted small">Measure DC supply efficiency in -48V telecom rectifiers and 380V HVDC data centre power distribution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         SPECIFICATIONS
+    ════════════════════════════════════════════════════════ -->
+    <section id="specs" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-label"></div>
+            <h2 class="mb-4">Technical Specifications</h2>
+            <div class="row g-4">
+                <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
+                    <h5 class="mb-3 text-primary">Electrical Parameters</h5>
+                    <table class="table table-bordered spec-table">
+                        <tbody>
+                            <tr><th>Voltage Input Range</th><td>9 V to 1000 V DC</td></tr>
+                            <tr><th>Current Input</th><td>Via external shunt (75mV / 100mV) or Hall CT</td></tr>
+                            <tr><th>Power Measurement</th><td>0.1 W to 999.9 kW</td></tr>
+                            <tr><th>Energy Range</th><td>0.001 kWh to 9999 MWh</td></tr>
+                            <tr><th>Accuracy Class</th><td>±0.5% (active energy)</td></tr>
+                            <tr><th>Measurement Direction</th><td>Bi-directional (import + export)</td></tr>
+                            <tr><th>Operating Voltage (Aux)</th><td>85–264 V AC / 90–300 V DC</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.2s">
+                    <h5 class="mb-3 text-primary">Communication &amp; Mechanical</h5>
+                    <table class="table table-bordered spec-table">
+                        <tbody>
+                            <tr><th>Communication</th><td>RS-485, Modbus RTU / ASCII</td></tr>
+                            <tr><th>Display</th><td>4-digit LCD with backlight</td></tr>
+                            <tr><th>Data Logging</th><td>Energy, Load hours, Temperature</td></tr>
+                            <tr><th>Alarm Outputs</th><td>2× relay outputs (5A, 250V AC)</td></tr>
+                            <tr><th>Mounting</th><td>DIN rail (35 mm)</td></tr>
+                            <tr><th>Operating Temperature</th><td>-25°C to +70°C</td></tr>
+                            <tr><th>Protection Class</th><td>IP52 (front panel), IP20 (terminals)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         FAQ
+    ════════════════════════════════════════════════════════ -->
+    <section id="faq" class="py-5">
+        <div class="container" style="max-width: 860px;">
+            <div class="text-center mb-5">
+                <div class="section-label d-block mx-auto"></div>
+                <h2 class="mb-2">Frequently Asked Questions (FAQ)</h2>
+                <p class="text-muted">Everything you need to know about our DC Energy Meters.</p>
+            </div>
+            <div class="accordion faq-accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            What is the primary use of the DC Energy Meter?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            The DC Energy Meter is primarily designed to measure voltage, current, and energy in DC systems to help improve efficiency, monitor performance, and enhance billing accuracy in renewable energy installations such as solar PV, battery storage, and EV charging stations.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            What communication protocols does the DC energy meter support?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Our DC energy meters support RS-485 with Modbus RTU and ASCII protocols, enabling integration with SCADA systems, Building Management Systems (BMS), Energy Management Systems (EMS), and cloud-based monitoring platforms.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Can I monitor the DC energy meter remotely?
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Yes. Via the RS-485 Modbus interface, the meter can be connected to a data concentrator or IoT gateway that transmits readings to a cloud platform or on-premise server. Optional Wi-Fi/Ethernet communication modules are available for direct network connectivity.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            What is the voltage and current range of the DC energy meter?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            The meter supports DC voltage inputs from 9 V to 1000 V. Current measurement is performed via an external shunt (75 mV or 100 mV standard) or Hall-effect current transformer, supporting a wide current range from milliamps to thousands of amps depending on the shunt rating selected.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            What are the mounting options for the DC energy meter?
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            The standard model uses 35 mm DIN-rail mounting, making it easy to install inside distribution boards and control panels. Panel-mount (cutout) variants are also available. The compact form factor allows installation in tight spaces typical of solar combiner boxes and battery enclosures.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         RECOMMENDED PRODUCTS
+    ════════════════════════════════════════════════════════ -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-label d-block mx-auto"></div>
+                <h2 class="mb-2">Recommended Products</h2>
+                <p class="text-muted">Explore products that work great alongside the DC Energy Meter.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="rec-card">
+                        <div class="rec-img">
+                            <img src="https://placehold.net/400x400.png" alt="Basic Meters">
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold mb-1">Basic Meters</h6>
+                            <p class="small text-muted mb-1">Entry-level single-phase energy meters for small solar installations.</p>
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge text-bg-light border small">Single Phase</span>
+                                <span class="badge text-bg-light border small">Speed Up</span>
+                            </div>
+                        </div>
+                        <a href="product-detail.html" class="btn-explore-sm">EXPLORE</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="rec-card">
+                        <div class="rec-img">
+                            <img src="https://placehold.net/400x400.png" alt="Power Quality Monitors">
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold mb-1">Power Quality Monitors</h6>
+                            <p class="small text-muted mb-1">Class A/S power quality analysers with harmonic measurement.</p>
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge text-bg-light border small">IEC 61000</span>
+                                <span class="badge text-bg-light border small">92 params</span>
+                            </div>
+                        </div>
+                        <a href="product-detail.html" class="btn-explore-sm">EXPLORE</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="rec-card">
+                        <div class="rec-img">
+                            <img src="https://placehold.net/400x400.png" alt="IoT Gateway">
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold mb-1">IoT Data Gateways</h6>
+                            <p class="small text-muted mb-1">Edge gateways connecting meters to cloud dashboards via 4G/Ethernet.</p>
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge text-bg-light border small">4G LTE</span>
+                                <span class="badge text-bg-light border small">MQTT</span>
+                            </div>
+                        </div>
+                        <a href="product-detail.html" class="btn-explore-sm">EXPLORE</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="rec-card">
+                        <div class="rec-img">
+                            <img src="https://placehold.net/400x400.png" alt="EMS Software">
+                        </div>
+                        <div class="p-3">
+                            <h6 class="fw-bold mb-1">EMS Software</h6>
+                            <p class="small text-muted mb-1">Cloud-based energy management platform with live dashboards.</p>
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge text-bg-light border small">Cloud</span>
+                                <span class="badge text-bg-light border small">API</span>
+                            </div>
+                        </div>
+                        <a href="product-detail.html" class="btn-explore-sm">EXPLORE</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         DOCUMENTATION
+    ════════════════════════════════════════════════════════ -->
+    <section id="docs" class="py-5">
+        <div class="container">
+            <div class="section-label"></div>
+            <h2 class="mb-4">Documentation &amp; Downloads</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <a href="#" class="doc-card">
+                        <div class="doc-icon"><i class="fa fa-file-pdf"></i></div>
+                        <div>
+                            <h6>Product Datasheet</h6>
+                            <small>PDF &nbsp;•&nbsp; 1.2 MB</small>
+                        </div>
+                        <i class="bi bi-download dl-icon"></i>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#" class="doc-card">
+                        <div class="doc-icon"><i class="fa fa-book"></i></div>
+                        <div>
+                            <h6>Installation Manual</h6>
+                            <small>PDF &nbsp;•&nbsp; 3.4 MB</small>
+                        </div>
+                        <i class="bi bi-download dl-icon"></i>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#" class="doc-card">
+                        <div class="doc-icon"><i class="fa fa-file-alt"></i></div>
+                        <div>
+                            <h6>Modbus Register Map</h6>
+                            <small>PDF &nbsp;•&nbsp; 0.8 MB</small>
+                        </div>
+                        <i class="bi bi-download dl-icon"></i>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#" class="doc-card">
+                        <div class="doc-icon"><i class="fab fa-youtube"></i></div>
+                        <div>
+                            <h6>Installation Video</h6>
+                            <small>MP4 &nbsp;•&nbsp; YouTube link</small>
+                        </div>
+                        <i class="bi bi-box-arrow-up-right dl-icon"></i>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#" class="doc-card">
+                        <div class="doc-icon"><i class="fa fa-certificate"></i></div>
+                        <div>
+                            <h6>CE &amp; MID Certificate</h6>
+                            <small>PDF &nbsp;•&nbsp; 0.5 MB</small>
+                        </div>
+                        <i class="bi bi-download dl-icon"></i>
+                    </a>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <a href="#" class="doc-card">
+                        <div class="doc-icon"><i class="fa fa-file-code"></i></div>
+                        <div>
+                            <h6>Software / Configuration Tool</h6>
+                            <small>ZIP &nbsp;•&nbsp; 12.6 MB</small>
+                        </div>
+                        <i class="bi bi-download dl-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════
+         CTA + NEWSLETTER
+    ════════════════════════════════════════════════════════ -->
+    <!-- <div class="container-fluid py-5 wow fadeIn" data-wow-delay="0.1s" style="background: linear-gradient(135deg, #0B2E4F 60%, #00A651 100%);">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-5">
+                    <h5 class="text-primary mb-1" style="font-size:13px;letter-spacing:1px;text-transform:uppercase;">Helping you simplify</h5>
+                    <h2 class="text-white mb-2">Energy Management</h2>
+                    <p class="text-white-50 mb-0">Sign up to our newsletter for product announcements, industry news, and energy management best practices delivered to your inbox.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <input type="email" class="form-control border-0 py-3" placeholder="Your email address">
+                        <button class="btn btn-primary px-4" type="button">Sign Up</button>
+                    </div>
+                </div>
+                <div class="col-lg-3 text-lg-end">
+                    <a href="quote.html" class="btn btn-outline-light rounded-pill py-3 px-4 me-2">Get a Quote</a>
+                    <a href="contact.html" class="btn btn-primary rounded-pill py-3 px-4">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-body footer mt-0 pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Address</h5>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Products</h5>
+                    <a class="btn btn-link" href="product.html">Energy Meters</a>
+                    <a class="btn btn-link" href="product.html">Solar Systems</a>
+                    <a class="btn btn-link" href="product.html">Power Monitors</a>
+                    <a class="btn btn-link" href="product.html">EMS Software</a>
+                    <a class="btn btn-link" href="product.html">IoT Gateways</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Product Gallery</h5>
+                    <div class="row g-2">
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <a class="btn btn-link" href="about.html">About Us</a>
+                    <a class="btn btn-link" href="contact.html">Contact Us</a>
+                    <a class="btn btn-link" href="product.html">Our Products</a>
+                    <a class="btn btn-link" href="#">Terms &amp; Condition</a>
+                    <a class="btn btn-link" href="#">Support</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+
+    <script>
+        /* Smooth scroll + active tab highlight on scroll */
+        document.querySelectorAll('.product-tabs-bar a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        window.addEventListener('scroll', () => {
+            const sections = ['overview','features','applications','specs','faq','docs'];
+            let current = 'overview';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.getBoundingClientRect().top <= 140) current = id;
+            });
+            document.querySelectorAll('.product-tabs-bar .nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        });
+    </script>
+</body>
+
+</html>

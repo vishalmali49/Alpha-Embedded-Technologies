@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Products - Alpha</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        /* Product card styles */
+        .product-card {
+            border: 1px solid #e8f5e9;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all .35s ease;
+            background: #fff;
+            height: 100%;
+        }
+        .product-card:hover {
+            box-shadow: 0 8px 30px rgba(50, 195, 108, .18);
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        .product-card .product-img-wrap {
+            background: #f0faf4;
+            padding: 28px;
+            text-align: center;
+        }
+        .product-card .product-img-wrap img {
+            height: 170px;
+            width: auto;
+            object-fit: contain;
+            transition: transform .35s ease;
+        }
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.06);
+        }
+        .product-card .product-badge {
+            display: inline-block;
+            background: rgba(50,195,108,.12);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .product-card h5 { font-weight: 700; color: #0B2E4F; }
+        .product-card p  { font-size: 14px; color: #6c757d; }
+        .product-card .btn-explore {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .3s;
+        }
+        .product-card .btn-explore:hover { background: #28a55a; color: #fff; }
+
+        /* Category tabs */
+        .product-filter-tabs .nav-link {
+            color: #495057;
+            border: 1px solid #dee2e6;
+            border-radius: 25px;
+            padding: 6px 20px;
+            margin: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all .3s;
+        }
+        .product-filter-tabs .nav-link.active,
+        .product-filter-tabs .nav-link:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Page header override */
+        .page-header { background: linear-gradient(135deg, #0B2E4F 60%, #00A651 100%); }
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-flex align-items-center border-end px-4 px-lg-5">
+            <h2 class="m-0 text-primary">Alpha</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="index.html" class="nav-item nav-link">Home</a>
+                <a href="about.html" class="nav-item nav-link">About</a>
+                <a href="product.html" class="nav-item nav-link active">Product</a>
+                <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+            <a href="quote.html" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Get A Quote<i class="fa fa-arrow-right ms-3"></i></a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header py-5 mb-5">
+        <div class="container py-5">
+            <h1 class="display-3 text-white mb-3 animated slideInDown">Our Products</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
+                    <li class="breadcrumb-item text-white active" aria-current="page">Products</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <!-- Products Section Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+
+            <!-- Section heading -->
+            <div class="text-center mx-auto mb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 660px;">
+                <h6 class="text-primary">Our Products</h6>
+                <h1 class="mb-3">Innovative Energy Monitoring &amp; Management Solutions</h1>
+                <p class="text-muted">Explore our full range of smart energy products designed for residential, commercial, and industrial applications.</p>
+            </div>
+
+            <!-- Category filter -->
+            <div class="d-flex flex-wrap justify-content-center mb-5 product-filter-tabs wow fadeInUp" data-wow-delay="0.2s">
+                <button class="nav-link active" data-filter="all" onclick="filterProducts(this,'all')">All Products</button>
+                <button class="nav-link" data-filter="meters" onclick="filterProducts(this,'meters')">Energy Meters</button>
+                <button class="nav-link" data-filter="solar" onclick="filterProducts(this,'solar')">Solar Systems</button>
+                <button class="nav-link" data-filter="monitoring" onclick="filterProducts(this,'monitoring')">Monitoring</button>
+                <button class="nav-link" data-filter="management" onclick="filterProducts(this,'management')">Management</button>
+            </div>
+
+            <!-- Product grid -->
+            <div class="row g-4" id="productGrid">
+
+                <!-- Product 1 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item meters" data-wow-delay="0.1s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="DC Energy Meter">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Energy Meters</span>
+                            <h5 class="mb-2">DC Energy Meters</h5>
+                            <p class="mb-3">Smart DC energy meters for renewable energy systems. Accurate monitoring of voltage, current, power and energy in DC circuits.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">RS-485</span>
+                                <span class="badge bg-light text-secondary border">Modbus RTU</span>
+                                <span class="badge bg-light text-secondary border">DIN Rail</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item solar" data-wow-delay="0.2s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="Solar Inverter">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Solar Systems</span>
+                            <h5 class="mb-2">Solar Inverters</h5>
+                            <p class="mb-3">High-efficiency solar inverters converting DC power from solar panels to AC power for grid or off-grid applications.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">Grid-tied</span>
+                                <span class="badge bg-light text-secondary border">MPPT</span>
+                                <span class="badge bg-light text-secondary border">WiFi</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item monitoring" data-wow-delay="0.3s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="Power Quality Monitor">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Monitoring</span>
+                            <h5 class="mb-2">Power Quality Monitors</h5>
+                            <p class="mb-3">Advanced power quality analyzers measuring harmonics, voltage sags, swells, transients, and power factor in real time.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">IEC 61000</span>
+                                <span class="badge bg-light text-secondary border">THD</span>
+                                <span class="badge bg-light text-secondary border">Class A</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item meters" data-wow-delay="0.1s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="AC Energy Meter">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Energy Meters</span>
+                            <h5 class="mb-2">AC Energy Meters</h5>
+                            <p class="mb-3">Precision AC energy meters for single-phase and three-phase networks with multi-tariff billing and data logging features.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">Multi-tariff</span>
+                                <span class="badge bg-light text-secondary border">MID Certified</span>
+                                <span class="badge bg-light text-secondary border">IoT</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item management" data-wow-delay="0.2s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="Energy Management System">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Management</span>
+                            <h5 class="mb-2">Energy Management Systems</h5>
+                            <p class="mb-3">Cloud-based EMS platform for real-time energy monitoring, automated control, reporting, and optimization across facilities.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">Cloud</span>
+                                <span class="badge bg-light text-secondary border">SCADA</span>
+                                <span class="badge bg-light text-secondary border">API</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item solar" data-wow-delay="0.3s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="Battery Storage">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Solar Systems</span>
+                            <h5 class="mb-2">Battery Storage Systems</h5>
+                            <p class="mb-3">Lithium-based battery storage solutions for solar self-consumption, peak shaving, and backup power requirements.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">LiFePO4</span>
+                                <span class="badge bg-light text-secondary border">BMS</span>
+                                <span class="badge bg-light text-secondary border">10yr Warranty</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item monitoring" data-wow-delay="0.1s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="Smart Substation">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Monitoring</span>
+                            <h5 class="mb-2">Smart Substation Monitors</h5>
+                            <p class="mb-3">Comprehensive substation monitoring devices for transformers, feeders, and switchgear with IEC 61850 communication.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">IEC 61850</span>
+                                <span class="badge bg-light text-secondary border">GOOSE</span>
+                                <span class="badge bg-light text-secondary border">Ethernet</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item management" data-wow-delay="0.2s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="Demand Controller">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Management</span>
+                            <h5 class="mb-2">Demand Controllers</h5>
+                            <p class="mb-3">Automated demand-side management controllers that reduce peak demand charges and optimize energy consumption patterns.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">Load Shedding</span>
+                                <span class="badge bg-light text-secondary border">PLC</span>
+                                <span class="badge bg-light text-secondary border">4-20mA</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 9 -->
+                <div class="col-md-6 col-lg-4 wow fadeInUp product-item solar" data-wow-delay="0.3s">
+                    <div class="product-card">
+                        <div class="product-img-wrap">
+                            <img src="https://placehold.net/400x400.png" alt="Solar Charge Controller">
+                        </div>
+                        <div class="p-4">
+                            <span class="product-badge">Solar Systems</span>
+                            <h5 class="mb-2">Solar Charge Controllers</h5>
+                            <p class="mb-3">MPPT solar charge controllers for off-grid PV systems with multi-stage battery charging and load control output.</p>
+                            <div class="d-flex gap-2 flex-wrap mb-3">
+                                <span class="badge bg-light text-secondary border">MPPT</span>
+                                <span class="badge bg-light text-secondary border">PWM</span>
+                                <span class="badge bg-light text-secondary border">LCD Display</span>
+                            </div>
+                            <a href="product-detail.html" class="btn-explore">View Details <i class="fa fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /Product grid -->
+
+        </div>
+    </div>
+    <!-- Products Section End -->
+
+    <!-- CTA Banner Start -->
+    <!-- <div class="container-fluid py-5 wow fadeIn" data-wow-delay="0.1s" style="background: linear-gradient(135deg, #0B2E4F 60%, #00A651 100%);">
+        <div class="container text-center py-3">
+            <h2 class="text-white mb-3">Can't find the right product?</h2>
+            <p class="text-white-50 mb-4 mx-auto" style="max-width: 520px;">Our engineers are ready to help you select the best energy solution for your specific requirements.</p>
+            <a href="quote.html" class="btn btn-primary rounded-pill py-3 px-5 me-2">Get A Free Quote <i class="fa fa-arrow-right ms-2"></i></a>
+            <a href="contact.html" class="btn btn-outline-light rounded-pill py-3 px-5">Contact Us</a>
+        </div>
+    </div> -->
+    <!-- CTA Banner End -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-body footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Address</h5>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-square btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <a class="btn btn-link" href="about.html">About Us</a>
+                    <a class="btn btn-link" href="contact.html">Contact Us</a>
+                    <a class="btn btn-link" href="product.html">Our Products</a>
+                    <a class="btn btn-link" href="#">Terms &amp; Condition</a>
+                    <a class="btn btn-link" href="#">Support</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Product Gallery</h5>
+                    <div class="row g-2">
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                        <div class="col-4"><img class="img-fluid rounded" src="https://placehold.net/400x400.png" alt=""></div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-4">Newsletter</h5>
+                    <p>Subscribe for product updates, energy tips and industry news.</p>
+                    <div class="position-relative mx-auto" style="max-width: 400px;">
+                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    <script>
+        function filterProducts(btn, filter) {
+            document.querySelectorAll('.product-filter-tabs .nav-link').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#productGrid .product-item').forEach(item => {
+                if (filter === 'all' || item.classList.contains(filter)) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
